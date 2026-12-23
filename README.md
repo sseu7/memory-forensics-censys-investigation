@@ -5,6 +5,32 @@ Censys observation about its destination. This lab uses Sysmon and Chainsaw to
 reconstruct the timeline. The Python scripts also support Censys lookups and
 enrichment of Sysmon network detections from Chainsaw hunts.
 
+## Investigation workflow
+
+```mermaid
+flowchart TD
+    A[Windows Sysmon EVTX logs] --> B[Chainsaw hunt JSON]
+    B --> C[Python event parser]
+    D[Censys API] --> E[Saved host intelligence JSON]
+    E --> F[Python correlation by destination IP]
+    C --> F
+    F --> G[Enriched network detections]
+```
+
+## Example correlation results
+
+The following simplified table illustrates the output of an offline test using
+synthetic Sysmon records and a synthetic Censys response. These are
+documentation-only IP addresses; no live Censys lookup was performed for them.
+
+| Sysmon event ID | Event record ID | Destination IP | Censys correlation |
+| --- | --- | --- | --- |
+| 3 (Network Connect) | 101 | `203.0.113.8` | Match found |
+| 3 (Network Connect) | 102 | `203.0.113.9` | No match |
+
+A matching Censys observation provides investigative context, not proof of
+malicious activity. Unmatched detections remain available for further review.
+
 ## Verified lab case
 
 Which process made the test connection to `8.8.8.8`, and which records tie the
