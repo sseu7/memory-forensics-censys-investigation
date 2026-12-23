@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local investigation artifacts
+case-data/
+*.evtx
+censys_results.json
+chainsaw_results.json
