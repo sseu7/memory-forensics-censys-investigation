@@ -1,4 +1,4 @@
-# Censys and Chainsaw investigation
+# Windows Event Log Investigation with Chainsaw and Censys
 
 Trace an outbound Windows connection from the process that made it to a saved
 Censys observation about its destination. This lab uses Sysmon and Chainsaw to
